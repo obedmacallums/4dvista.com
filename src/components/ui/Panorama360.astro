@@ -17,24 +17,75 @@ const viewerId = 'hero-panorama';
 
 <div id={viewerId} class:list={['w-full rounded-md overflow-hidden', className]} style="aspect-ratio: 4/3;"></div>
 
-<script is:inline src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
 <script is:inline define:vars={{ viewerId, imageUrl, autoRotate, pitch, yaw, hfov }}>
-  document.addEventListener('astro:page-load', function () {
-    const container = document.getElementById(viewerId);
-    if (!container || typeof pannellum === 'undefined') return;
-    if (container.children.length > 0) container.innerHTML = '';
-    pannellum.viewer(viewerId, {
-      type: 'equirectangular',
-      panorama: imageUrl,
-      autoLoad: true,
-      autoRotate: autoRotate,
-      pitch: pitch,
-      yaw: yaw,
-      hfov: hfov,
-      compass: false,
-      showZoomCtrl: false,
-      showFullscreenCtrl: true,
-      mouseZoom: false,
+  // Carga pannellum una sola vez (async, sin bloquear el render) y la comparte entre componentes.
+  window.__loadPannellum =
+    window.__loadPannellum ||
+    function () {
+      if (!window.__pannellumPromise) {
+        window.__pannellumPromise = new Promise(function (resolve, reject) {
+          if (window.pannellum) return resolve();
+          const s = document.createElement('script');
+          s.src = 'https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js';
+          s.async = true;
+          s.onload = resolve;
+          s.onerror = reject;
+          document.head.appendChild(s);
+        });
+      }
+      return window.__pannellumPromise;
+    };
+
+  window.__heroPanoCfg = { viewerId, imageUrl, autoRotate, pitch, yaw, hfov };
+
+  // Registrar los listeners una sola vez (con ClientRouter este script se vuelve a ejecutar en cada navegación).
+  if (!window.__heroPanoBound) {
+    window.__heroPanoBound = true;
+
+    document.addEventListener('astro:page-load', function () {
+      const cfg = window.__heroPanoCfg;
+      const container = cfg && document.getElementById(cfg.viewerId);
+      if (!container) return;
+
+      window.__loadPannellum().then(function () {
+        if (!document.contains(container)) return;
+        container.innerHTML = '';
+        const viewer = pannellum.viewer(cfg.viewerId, {
+          type: 'equirectangular',
+          panorama: cfg.imageUrl,
+          autoLoad: true,
+          autoRotate: cfg.autoRotate,
+          pitch: cfg.pitch,
+          yaw: cfg.yaw,
+          hfov: cfg.hfov,
+          compass: false,
+          showZoomCtrl: false,
+          showFullscreenCtrl: true,
+          mouseZoom: false,
+        });
+
+        // Solo rotar (y dibujar con WebGL) mientras el visor está en pantalla.
+        const io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) viewer.startAutoRotate(cfg.autoRotate);
+            else viewer.stopAutoRotate().stopMovement();
+          });
+        });
+        io.observe(container);
+
+        window.__heroPanoCleanup = function () {
+          io.disconnect();
+          viewer.destroy();
+        };
+      });
     });
-  });
+
+    // Liberar el contexto WebGL al navegar a otra página.
+    document.addEventListener('astro:before-swap', function () {
+      if (window.__heroPanoCleanup) {
+        window.__heroPanoCleanup();
+        window.__heroPanoCleanup = null;
+      }
+    });
+  }
 </script>

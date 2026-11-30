@@ -91,73 +91,109 @@ const {
   </div>
 </div>
 
-<script is:inline src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
 <script is:inline define:vars={{ beforeImage, afterImage, autoRotate, pitch, yaw, hfov }}>
-  document.addEventListener('astro:page-load', function () {
-    const container = document.querySelector('.panorama-compare');
-    const beforeEl = document.getElementById('pano-compare-before');
-    const afterEl = document.getElementById('pano-compare-after');
-    const clipEl = document.getElementById('pano-compare-before-clip');
-    const afterLabelClip = document.getElementById('pano-label-after-clip');
-    const divider = document.getElementById('pano-divider');
-
-    if (!container || !beforeEl || !afterEl || typeof pannellum === 'undefined') return;
-
-    // Lazy init: only initialize when visible
-    const initObserver = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            initObserver.disconnect();
-            initViewers();
-          }
+  // Carga pannellum una sola vez (async, sin bloquear el render) y la comparte entre componentes.
+  window.__loadPannellum =
+    window.__loadPannellum ||
+    function () {
+      if (!window.__pannellumPromise) {
+        window.__pannellumPromise = new Promise(function (resolve, reject) {
+          if (window.pannellum) return resolve();
+          const s = document.createElement('script');
+          s.src = 'https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js';
+          s.async = true;
+          s.onload = resolve;
+          s.onerror = reject;
+          document.head.appendChild(s);
         });
-      },
-      { threshold: 0.1 }
-    );
-    initObserver.observe(container);
+      }
+      return window.__pannellumPromise;
+    };
 
-    function initViewers() {
-      // Clear previous instances
-      if (beforeEl.children.length > 0) beforeEl.innerHTML = '';
-      if (afterEl.children.length > 0) afterEl.innerHTML = '';
+  window.__panoCompareCfg = { beforeImage, afterImage, autoRotate, pitch, yaw, hfov };
 
-      const commonConfig = {
-        type: 'equirectangular',
-        autoLoad: true,
-        autoRotate: autoRotate,
-        pitch: pitch,
-        yaw: yaw,
-        hfov: hfov,
-        compass: false,
-        showZoomCtrl: false,
-        showFullscreenCtrl: false,
-        mouseZoom: false,
-      };
+  // Registrar los listeners una sola vez (con ClientRouter este script se vuelve a ejecutar en cada navegación).
+  if (!window.__panoCompareBound) {
+    window.__panoCompareBound = true;
 
-      // "before" has no autoRotate — it just follows "after"
-      const viewerBefore = pannellum.viewer(
-        'pano-compare-before',
-        Object.assign({}, commonConfig, { panorama: beforeImage, autoRotate: 0 })
-      );
-      const viewerAfter = pannellum.viewer(
-        'pano-compare-after',
-        Object.assign({}, commonConfig, { panorama: afterImage })
-      );
+    document.addEventListener('astro:page-load', function () {
+      const cfg = window.__panoCompareCfg;
+      const container = document.querySelector('.panorama-compare');
+      const beforeEl = document.getElementById('pano-compare-before');
+      const afterEl = document.getElementById('pano-compare-after');
+      const clipEl = document.getElementById('pano-compare-before-clip');
+      const afterLabelClip = document.getElementById('pano-label-after-clip');
+      const divider = document.getElementById('pano-divider');
+      if (!cfg || !container || !beforeEl || !afterEl) return;
 
-      // All interaction goes to the "after" viewer (bottom layer).
-      // The "before" viewer follows it frame by frame with no animation.
+      let viewerBefore = null;
+      let viewerAfter = null;
+      let visible = false;
+      let rafId = 0;
+      let isDragging = false;
+
+      // El visor "antes" sigue al "después" cuadro a cuadro, solo mientras está en pantalla.
       function syncLoop() {
-        if (!document.contains(container)) return;
+        rafId = 0;
+        if (!visible || !viewerBefore) return;
         viewerBefore.setPitch(viewerAfter.getPitch(), false);
         viewerBefore.setYaw(viewerAfter.getYaw(), false);
         viewerBefore.setHfov(viewerAfter.getHfov(), false);
-        requestAnimationFrame(syncLoop);
+        rafId = requestAnimationFrame(syncLoop);
       }
-      requestAnimationFrame(syncLoop);
 
-      // Divider drag logic
-      let isDragging = false;
+      function initViewers() {
+        beforeEl.innerHTML = '';
+        afterEl.innerHTML = '';
+        const common = {
+          type: 'equirectangular',
+          autoLoad: true,
+          pitch: cfg.pitch,
+          yaw: cfg.yaw,
+          hfov: cfg.hfov,
+          compass: false,
+          showZoomCtrl: false,
+          showFullscreenCtrl: false,
+          mouseZoom: false,
+        };
+        viewerBefore = pannellum.viewer(
+          'pano-compare-before',
+          Object.assign({}, common, { panorama: cfg.beforeImage, autoRotate: 0 })
+        );
+        viewerAfter = pannellum.viewer(
+          'pano-compare-after',
+          Object.assign({}, common, { panorama: cfg.afterImage, autoRotate: cfg.autoRotate })
+        );
+      }
+
+      function onVisibility(isVisible) {
+        visible = isVisible;
+        if (!viewerAfter) {
+          if (!isVisible) return;
+          window.__loadPannellum().then(function () {
+            if (!document.contains(container)) return;
+            initViewers();
+            onVisibility(visible);
+          });
+          return;
+        }
+        if (isVisible) {
+          viewerAfter.startAutoRotate(cfg.autoRotate);
+          if (!rafId) rafId = requestAnimationFrame(syncLoop);
+        } else {
+          viewerAfter.stopAutoRotate();
+          viewerAfter.stopMovement();
+          viewerBefore.stopMovement();
+        }
+      }
+
+      // Inicializa al entrar en pantalla y pausa la rotación (y el WebGL) cuando sale de ella.
+      const io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          onVisibility(entry.isIntersecting);
+        });
+      });
+      io.observe(container);
 
       function updateDivider(clientX) {
         const rect = container.getBoundingClientRect();
@@ -167,29 +203,45 @@ const {
         afterLabelClip.style.clipPath = 'inset(0 0 0 ' + percent + '%)';
         divider.style.left = percent + '%';
       }
+      function onMove(e) {
+        if (isDragging) updateDivider(e.touches ? e.touches[0].clientX : e.clientX);
+      }
+      function onUp() {
+        isDragging = false;
+      }
 
       divider.addEventListener('mousedown', function (e) {
         isDragging = true;
         e.preventDefault();
       });
-      document.addEventListener('mousemove', function (e) {
-        if (isDragging) updateDivider(e.clientX);
-      });
-      document.addEventListener('mouseup', function () {
-        isDragging = false;
-      });
-
-      // Touch support
       divider.addEventListener('touchstart', function (e) {
         isDragging = true;
         e.preventDefault();
       });
-      document.addEventListener('touchmove', function (e) {
-        if (isDragging) updateDivider(e.touches[0].clientX);
-      });
-      document.addEventListener('touchend', function () {
-        isDragging = false;
-      });
-    }
-  });
+      document.addEventListener('mousemove', onMove);
+      document.addEventListener('mouseup', onUp);
+      document.addEventListener('touchmove', onMove, { passive: true });
+      document.addEventListener('touchend', onUp);
+
+      // Liberar WebGL y listeners al navegar a otra página.
+      window.__panoCompareCleanup = function () {
+        io.disconnect();
+        visible = false;
+        if (rafId) cancelAnimationFrame(rafId);
+        document.removeEventListener('mousemove', onMove);
+        document.removeEventListener('mouseup', onUp);
+        document.removeEventListener('touchmove', onMove);
+        document.removeEventListener('touchend', onUp);
+        if (viewerBefore) viewerBefore.destroy();
+        if (viewerAfter) viewerAfter.destroy();
+      };
+    });
+
+    document.addEventListener('astro:before-swap', function () {
+      if (window.__panoCompareCleanup) {
+        window.__panoCompareCleanup();
+        window.__panoCompareCleanup = null;
+      }
+    });
+  }
 </script>
