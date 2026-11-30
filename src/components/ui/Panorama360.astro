@@ -17,6 +17,46 @@ const viewerId = 'hero-panorama';
 
 <div id={viewerId} class:list={['w-full rounded-md overflow-hidden', className]} style="aspect-ratio: 4/3;"></div>
 
+<!-- Controles propios (mismo estilo redondo que el comparador 4D). Se mueven dentro del visor al iniciarlo,
+     así también se ven en pantalla completa. -->
+<div id="hero-pano-controls" class="absolute left-3 top-3 z-10 hidden flex-col gap-2">
+  <button
+    type="button"
+    data-hero-zoom="in"
+    aria-label="Acercar"
+    class="flex h-8 w-8 items-center justify-center rounded-full bg-white text-lg font-semibold leading-none text-gray-700 shadow-md hover:bg-gray-100"
+    >+</button
+  >
+  <button
+    type="button"
+    data-hero-zoom="out"
+    aria-label="Alejar"
+    class="flex h-8 w-8 items-center justify-center rounded-full bg-white text-lg font-semibold leading-none text-gray-700 shadow-md hover:bg-gray-100"
+    >−</button
+  >
+  <button
+    type="button"
+    data-hero-fullscreen
+    aria-label="Pantalla completa"
+    class="flex h-8 w-8 items-center justify-center rounded-full bg-white text-lg font-semibold leading-none text-gray-700 shadow-md hover:bg-gray-100"
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+      ><path d="M4 8V6a2 2 0 0 1 2-2h2M4 16v2a2 2 0 0 0 2 2h2M16 4h2a2 2 0 0 1 2 2v2M16 20h2a2 2 0 0 0 2-2v-2"
+      ></path></svg
+    >
+  </button>
+</div>
+
 <script is:inline define:vars={{ viewerId, imageUrl, autoRotate, pitch, yaw, hfov }}>
   // Carga pannellum una sola vez (async, sin bloquear el render) y la comparte entre componentes.
   window.__loadPannellum =
@@ -59,10 +99,39 @@ const viewerId = 'hero-panorama';
           yaw: cfg.yaw,
           hfov: cfg.hfov,
           compass: false,
+          // Zoom moderado: botones propios +/−, pellizco en móvil y rueda solo en pantalla completa
+          // (así la rueda sigue haciendo scroll de la página).
           showZoomCtrl: false,
-          showFullscreenCtrl: true,
-          mouseZoom: false,
+          showFullscreenCtrl: false,
+          mouseZoom: 'fullscreenonly',
+          minHfov: 50,
+          maxHfov: cfg.hfov,
         });
+
+        const controls = document.getElementById('hero-pano-controls');
+        if (controls) {
+          container.appendChild(controls);
+          controls.classList.remove('hidden');
+          controls.classList.add('flex');
+          controls.querySelectorAll('button').forEach(function (b) {
+            // Que el clic no inicie un arrastre del panorama.
+            b.addEventListener('mousedown', function (e) {
+              e.stopPropagation();
+            });
+            b.addEventListener('touchstart', function (e) {
+              e.stopPropagation();
+            });
+          });
+          controls.querySelectorAll('[data-hero-zoom]').forEach(function (b) {
+            b.addEventListener('click', function () {
+              const step = b.getAttribute('data-hero-zoom') === 'in' ? -12 : 12;
+              viewer.setHfov(Math.max(50, Math.min(cfg.hfov, viewer.getHfov() + step)));
+            });
+          });
+          controls.querySelector('[data-hero-fullscreen]').addEventListener('click', function () {
+            viewer.toggleFullscreen();
+          });
+        }
 
         // Solo rotar (y dibujar con WebGL) mientras el visor está en pantalla.
         const io = new IntersectionObserver(function (entries) {

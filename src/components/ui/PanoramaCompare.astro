@@ -49,6 +49,24 @@ const {
     </div>
   </div>
 
+  <!-- Zoom (botones propios: los de pannellum quedan bajo la capa "antes") -->
+  <div class="absolute left-3 top-3 z-30 flex flex-col gap-2">
+    <button
+      type="button"
+      data-pano-zoom="in"
+      aria-label="Acercar"
+      class="flex h-8 w-8 items-center justify-center rounded-full bg-white text-lg font-semibold leading-none text-gray-700 shadow-md hover:bg-gray-100"
+      >+</button
+    >
+    <button
+      type="button"
+      data-pano-zoom="out"
+      aria-label="Alejar"
+      class="flex h-8 w-8 items-center justify-center rounded-full bg-white text-lg font-semibold leading-none text-gray-700 shadow-md hover:bg-gray-100"
+      >−</button
+    >
+  </div>
+
   <!-- Draggable divider -->
   <div
     id="pano-divider"
@@ -155,6 +173,8 @@ const {
           showZoomCtrl: false,
           showFullscreenCtrl: false,
           mouseZoom: false,
+          minHfov: 50,
+          maxHfov: cfg.hfov,
         };
         viewerBefore = pannellum.viewer(
           'pano-compare-before',
@@ -194,6 +214,16 @@ const {
         });
       });
       io.observe(container);
+
+      // Zoom moderado: el visor "después" manda y el "antes" lo sigue en syncLoop.
+      container.querySelectorAll('[data-pano-zoom]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          if (!viewerAfter) return;
+          const step = b.getAttribute('data-pano-zoom') === 'in' ? -12 : 12;
+          viewerAfter.setHfov(Math.max(50, Math.min(cfg.hfov, viewerAfter.getHfov() + step)));
+          if (!rafId) rafId = requestAnimationFrame(syncLoop);
+        });
+      });
 
       function updateDivider(clientX) {
         const rect = container.getBoundingClientRect();
