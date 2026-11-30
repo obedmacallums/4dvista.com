@@ -49,24 +49,6 @@ const {
     </div>
   </div>
 
-  <!-- Zoom (botones propios: los de pannellum quedan bajo la capa "antes") -->
-  <div class="absolute left-3 top-3 z-30 flex flex-col gap-2">
-    <button
-      type="button"
-      data-pano-zoom="in"
-      aria-label="Acercar"
-      class="flex h-8 w-8 items-center justify-center rounded-full bg-white text-lg font-semibold leading-none text-gray-700 shadow-md hover:bg-gray-100"
-      >+</button
-    >
-    <button
-      type="button"
-      data-pano-zoom="out"
-      aria-label="Alejar"
-      class="flex h-8 w-8 items-center justify-center rounded-full bg-white text-lg font-semibold leading-none text-gray-700 shadow-md hover:bg-gray-100"
-      >−</button
-    >
-  </div>
-
   <!-- Draggable divider -->
   <div
     id="pano-divider"
@@ -108,6 +90,17 @@ const {
     </div>
   </div>
 </div>
+
+<style is:global>
+  /* La capa "antes" no recibe eventos (todo va al "después"), salvo sus botones de zoom. */
+  #pano-compare-before .pnlm-controls-container {
+    pointer-events: auto;
+  }
+  /* Sin botón de giroscopio en el comparador: movería solo un lado. */
+  .panorama-compare .pnlm-orientation-button {
+    display: none !important;
+  }
+</style>
 
 <script is:inline define:vars={{ beforeImage, afterImage, autoRotate, pitch, yaw, hfov }}>
   // Carga pannellum una sola vez (async, sin bloquear el render) y la comparte entre componentes.
@@ -178,8 +171,10 @@ const {
         };
         viewerBefore = pannellum.viewer(
           'pano-compare-before',
-          Object.assign({}, common, { panorama: cfg.beforeImage, autoRotate: 0 })
+          Object.assign({}, common, { panorama: cfg.beforeImage, autoRotate: 0, showZoomCtrl: true })
         );
+        forwardZoom('.pnlm-zoom-in', -5);
+        forwardZoom('.pnlm-zoom-out', 5);
         viewerAfter = pannellum.viewer(
           'pano-compare-after',
           Object.assign({}, common, { panorama: cfg.afterImage, autoRotate: cfg.autoRotate })
@@ -215,15 +210,16 @@ const {
       });
       io.observe(container);
 
-      // Zoom moderado: el visor "después" manda y el "antes" lo sigue en syncLoop.
-      container.querySelectorAll('[data-pano-zoom]').forEach(function (b) {
-        b.addEventListener('click', function () {
-          if (!viewerAfter) return;
-          const step = b.getAttribute('data-pano-zoom') === 'in' ? -12 : 12;
-          viewerAfter.setHfov(Math.max(50, Math.min(cfg.hfov, viewerAfter.getHfov() + step)));
+      // Los botones de zoom nativos están en el visor "antes" (es la capa visible de arriba);
+      // se reenvían al "después", que manda, y syncLoop copia el zoom de vuelta.
+      function forwardZoom(selector, step) {
+        const el = beforeEl.querySelector(selector);
+        if (!el) return;
+        el.addEventListener('click', function () {
+          viewerAfter.setHfov(Math.max(50, Math.min(cfg.hfov, viewerAfter.getHfov() + step)), false);
           if (!rafId) rafId = requestAnimationFrame(syncLoop);
         });
-      });
+      }
 
       function updateDivider(clientX) {
         const rect = container.getBoundingClientRect();
