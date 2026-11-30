@@ -277,6 +277,10 @@ export interface Content extends Omit<Headline, 'classes'>, Widget {
   isReversed?: boolean;
   isAfterContent?: boolean;
   callToAction?: CallToAction;
+  /** Párrafo introductorio sin ícono (se muestra antes de los beneficios). */
+  intro?: string;
+  /** Beneficios con check pequeño, mismo estilo que la sección Street View. */
+  bullets?: Array<string>;
 }
 
 export interface Contact extends Omit<Headline, 'classes'>, Form, Widget {}

@@ -1,0 +1,120 @@
+---
+import { Icon } from 'astro-icon/components';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import Image from '~/components/common/Image.astro';
+import TourViewerMock from '~/components/ui/TourViewerMock.astro';
+import imageStreetView from '~/assets/images/google-maps-street-view.webp';
+import imageRecorrido from '~/assets/images/recorrido-360-a-pedido.webp';
+
+const googleBullets = [
+  '<strong>Destaca frente a tu competencia:</strong> un perfil con recorrido 360° llama más la atención en Google Maps y en las búsquedas locales.',
+  '<strong>Confianza antes de la primera visita:</strong> tus clientes ven tus instalaciones reales, no solo fotos de catálogo.',
+  '<strong>Más visitas y clics:</strong> invita a explorar tu perfil, pedir indicaciones, llamar o reservar.',
+  '<strong>Una inversión que perdura:</strong> el recorrido queda publicado en Google y trabaja para ti las 24 horas.',
+];
+
+const customBullets = [
+  '<strong>Imágenes de hoy, no de hace años:</strong> capturamos en la fecha que tú eliges.',
+  '<strong>Donde Google no llega:</strong> condominios, loteos, parcelas, campus, parques y caminos privados.',
+  '<strong>Fecha y ubicación en cada foto:</strong> todas las imágenes quedan geolocalizadas, un registro exacto del estado de la zona en ese momento.',
+  '<strong>Repetible en el tiempo:</strong> volvemos a capturar la zona cada vez que necesites actualizarla.',
+];
+
+const badgeClass =
+  'self-start inline-flex items-center gap-1 rounded-full bg-primary/10 text-primary dark:bg-primary/20 dark:text-blue-300 px-3 py-1 text-xs font-semibold mb-4';
+---
+
+<WidgetWrapper containerClass="max-w-7xl mx-auto pt-0 md:pt-0 lg:pt-0">
+  <Fragment slot="bg">
+    <div class="absolute inset-0 bg-blue-50 dark:bg-transparent"></div>
+  </Fragment>
+
+  <div class="mx-auto max-w-7xl p-4 md:px-8">
+    <div class="max-w-3xl mb-10">
+      <h3 class="text-2xl font-bold tracking-tight dark:text-white sm:text-3xl mb-2">
+        Recorridos tipo Street View:<br /><span class="text-2xl">dentro de Google Maps o a tu medida</span>
+      </h3>
+      <p class="text-lg text-muted dark:text-slate-400">
+        Dos formas de llevar tu espacio al mapa: publicarlo en Google, o tener tu propio recorrido capturado cuando tú
+        lo necesitas.
+      </p>
+    </div>
+
+    <div class="grid gap-8 md:grid-cols-2">
+      <!-- Publicación en Google Street View -->
+      <article
+        class="flex flex-col rounded-xl bg-white dark:bg-slate-900 shadow-lg overflow-hidden border border-gray-200 dark:border-slate-800"
+      >
+        <Image
+          src={imageStreetView}
+          alt="Ficha de un café en Google Maps con su tour 360° del interior en Street View"
+          class="w-full aspect-[16/9] object-cover"
+          width={640}
+          height={360}
+          widths={[480, 800, 1200, 1672]}
+          sizes="(max-width: 768px) 100vw, 600px"
+          layout="responsive"
+        />
+        <div class="flex flex-col flex-1 p-6 md:p-8">
+          <span class={badgeClass}>
+            <Icon name="tabler:brand-google-maps" class="w-4 h-4" /> Google Street View
+          </span>
+          <h4 class="text-xl font-bold dark:text-white mb-2">Tu negocio dentro de Google Maps</h4>
+          <p class="text-muted dark:text-slate-400 mb-5">
+            Capturamos fotografías 360° del interior de tu local y las publicamos en Google Street View, para que tus
+            clientes te recorran directamente desde tu ficha de Google Maps. Quien te busca en Google puede entrar a tu
+            negocio, conocer el ambiente y decidir visitarte, todo antes de salir de casa.
+          </p>
+          <ul class="space-y-3 mb-6">
+            {
+              googleBullets.map((b) => (
+                <li class="flex gap-3 text-muted dark:text-slate-400">
+                  <Icon name="tabler:check" class="w-5 h-5 shrink-0 mt-0.5 text-primary" />
+                  <span set:html={b} />
+                </li>
+              ))
+            }
+          </ul>
+          <p class="mt-auto text-sm text-muted dark:text-slate-500">
+            <strong class="dark:text-slate-300">Ideal para:</strong> restaurantes, tiendas, hoteles, gimnasios, clínicas.
+          </p>
+        </div>
+      </article>
+
+      <!-- Recorrido 360° a pedido -->
+      <article
+        class="flex flex-col rounded-xl bg-white dark:bg-slate-900 shadow-lg overflow-hidden border border-gray-200 dark:border-slate-800"
+      >
+        <TourViewerMock
+          src={imageRecorrido}
+          alt="Recorrido 360° a pedido por la calle de un condominio en construcción, con la cordillera de fondo"
+        />
+        <div class="flex flex-col flex-1 p-6 md:p-8">
+          <span class={badgeClass}>
+            <Icon name="tabler:360-view" class="w-4 h-4" /> Recorrido 360° a pedido
+          </span>
+          <h4 class="text-xl font-bold dark:text-white mb-2">Tu propio Street View, cuando lo necesites</h4>
+          <p class="text-muted dark:text-slate-400 mb-5">
+            Recorremos calles, caminos y espacios abiertos con cámaras 360° y creamos un recorrido navegable tipo Street
+            View con imágenes tomadas por nosotros. Sin esperar a que pase el auto de Google, y también en lugares donde
+            Google nunca entra.
+          </p>
+          <ul class="space-y-3 mb-6">
+            {
+              customBullets.map((b) => (
+                <li class="flex gap-3 text-muted dark:text-slate-400">
+                  <Icon name="tabler:check" class="w-5 h-5 shrink-0 mt-0.5 text-primary" />
+                  <span set:html={b} />
+                </li>
+              ))
+            }
+          </ul>
+          <p class="mt-auto text-sm text-muted dark:text-slate-500">
+            <strong class="dark:text-slate-300">Ideal para:</strong> inmobiliarias y loteos, constructoras, municipios, campus,
+            viñas y turismo.
+          </p>
+        </div>
+      </article>
+    </div>
+  </div>
+</WidgetWrapper>

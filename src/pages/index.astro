@@ -6,16 +6,17 @@ import Hero2 from '~/components/widgets/Hero2.astro';
 import Features from '~/components/widgets/Features.astro';
 import Steps2 from '~/components/widgets/Steps2.astro';
 import Content from '~/components/widgets/Content.astro';
+import StreetViewOptions from '~/components/widgets/StreetViewOptions.astro';
 // import Prices from '~/components/widgets/Pricing.astro';
 
 import { headerData } from '~/navigation';
 import imageTour360 from '~/assets/images/image1_tour360.webp';
-import imageStreetView from '~/assets/images/Image2StreetView.webp';
-import imageCatedral from '~/assets/images/LIDAR_CATEDRAL.webp';
+import imageReconstruccion from '~/assets/images/reconstruccion-lidar-edificio.webp';
 import BlogLatestPosts from '~/components/widgets/BlogLatestPosts.astro';
 import BlogHighlightedPosts from '~/components/widgets/BlogHighlightedPosts.astro';
 import Panorama360 from '~/components/ui/Panorama360.astro';
 import PanoramaCompare from '~/components/ui/PanoramaCompare.astro';
+import SectionDivider from '~/components/ui/SectionDivider.astro';
 
 const metadata = {
   title: '4dvista.com',
@@ -60,16 +61,13 @@ const metadata = {
     title="¿Qué hacemos?"
     subtitle="Combinamos creatividad y tecnología para crear experiencias digitales, transformando espacios físicos en entornos interactivos."
     isReversed
-    items={[
-      {
-        title: '',
-        description:
-          'Capturamos espacios completos en 360 grados mediante fotografía y video 360, permitiendo a tus clientes explorar cada rincón de forma inmersiva desde cualquier dispositivo. Navegación interactiva que simula una visita presencial.',
-      },
-      {
-        title: '',
-        description: `• Reduce visitas presenciales innecesarias. <br /> • Permite a clientes remotos conocer tus espacios en detalle. <br /> • Disponible 24/7 desde cualquier lugar del mundo. <br /> • Aumenta la interacción y tiempo de permanencia en tu sitio web <br /> • Acelera el proceso de toma de decisiones`,
-      },
+    intro="Capturamos espacios completos en 360 grados mediante fotografía y video 360, permitiendo a tus clientes explorar cada rincón de forma inmersiva desde cualquier dispositivo. Navegación interactiva que simula una visita presencial."
+    bullets={[
+      'Reduce visitas presenciales innecesarias.',
+      'Permite a clientes remotos conocer tus espacios en detalle.',
+      'Disponible 24/7 desde cualquier lugar del mundo.',
+      'Aumenta la interacción y el tiempo de permanencia en tu sitio web.',
+      'Acelera el proceso de toma de decisiones.',
     ]}
     image={{
       src: imageTour360,
@@ -87,35 +85,13 @@ const metadata = {
     </Fragment>
   </Content>
 
-  <!-- Content Widget **************** -->
+  <SectionDivider />
 
-  <Content
-    isAfterContent={true}
-    items={[
-      {
-        title: '',
-        description: `Capturamos fotografías 360 para crear recorridos interactivos del interior de tu local, vinculándolos directamente con la plataforma de Google Street View. Abre las puertas de tu negocio al mundo digital para que tus clientes exploren, interactúen y conecten con tu espacio desde cualquier dispositivo.`,
-      },
-      {
-        title: '',
-        description: `• Atrae a más clientes destacando tu negocio en Google Maps. <br /> • Genera mayor confianza al mostrar tus instalaciones on line. <br /> • Mejora el posicionamiento y las visitas a tu perfil. <br /> • Facilita la decisión de compra al familiarizar al usuario con tu entorno antes de ir físicamente.`,
-      },
-    ]}
-    image={{
-      src: imageStreetView,
-      alt: 'Google Street View',
-    }}
-  >
-    <Fragment slot="content">
-      <h3 class="text-2xl font-bold tracking-tight dark:text-white sm:text-3xl mb-2">
-        Google Street View: <br /><span class="text-2xl">Tour 360° dentro de Google Maps</span>
-      </h3>
-    </Fragment>
+  <!-- Street View: Google Maps + recorrido 360° a pedido **************** -->
 
-    <Fragment slot="bg">
-      <div class="absolute inset-0 bg-blue-50 dark:bg-transparent"></div>
-    </Fragment>
-  </Content>
+  <StreetViewOptions />
+
+  <SectionDivider />
 
   <!-- Content Widget: Modelado y renderizado 3D (oculto)
   <Content
@@ -151,19 +127,17 @@ const metadata = {
   <Content
     isAfterContent={true}
     isReversed
-    items={[
-      {
-        title: '',
-        description: `Utilizamos tecnología avanzada de captura para generar réplicas digitales precisas de espacios existentes. Empleamos fotogrametría, escaneo LiDAR y Gaussian Splatting para crear modelos 3D de alta fidelidad con medidas y texturas reales.`,
-      },
-      {
-        title: '',
-        description: `• Documentación precisa de espacios y patrimonio. <br /> • Mediciones sin múltiples visitas al sitio. <br /> • Base para planificación de renovaciones y modificaciones. <br /> • Preservación digital de espacios históricos o temporales. <br /> • Integración con software CAD y BIM para arquitectura e ingeniería.`,
-      },
+    intro="Utilizamos tecnología avanzada de captura para generar réplicas digitales precisas de espacios existentes. Empleamos fotogrametría, escaneo LiDAR y Gaussian Splatting para crear modelos 3D de alta fidelidad con medidas y texturas reales."
+    bullets={[
+      'Documentación precisa de espacios y patrimonio.',
+      'Mediciones sin múltiples visitas al sitio.',
+      'Base para planificación de renovaciones y modificaciones.',
+      'Preservación digital de espacios históricos o temporales.',
+      'Integración con software CAD y BIM para arquitectura e ingeniería.',
     ]}
     image={{
-      src: imageCatedral,
-      alt: 'Reconstrucción 3D de catedral con LiDAR',
+      src: imageReconstruccion,
+      alt: 'Nube de puntos LiDAR de un edificio neoclásico junto a su fotografía real',
     }}
   >
     <Fragment slot="content">
@@ -177,18 +151,19 @@ const metadata = {
     </Fragment>
   </Content>
 
+  <SectionDivider />
+
   <!-- Content Widget **************** -->
 
   <Content
-    items={[
-      {
-        title: '',
-        description: `Documentamos la evolución de espacios a lo largo del tiempo mediante capturas periódicas. Ideal para seguimiento de construcciones, monitoreo de cambios estacionales, documentación de eventos o visualización del antes y después de renovaciones.`,
-      },
-      {
-        title: '',
-        description: `• Seguimiento visual del progreso de obra. <br /> • Documentación del ciclo de vida completo de proyectos. <br /> • Transparencia para inversionistas y stakeholders. <br /> • Herramienta de marketing que muestra la evolución de tu proyecto. <br /> • Registro histórico permanente para análisis y reportes.`,
-      },
+    isAfterContent={true}
+    intro="Documentamos la evolución de espacios a lo largo del tiempo mediante capturas periódicas. Ideal para seguimiento de construcciones, monitoreo de cambios estacionales, documentación de eventos o visualización del antes y después de renovaciones."
+    bullets={[
+      'Seguimiento visual del progreso de obra.',
+      'Documentación del ciclo de vida completo de proyectos.',
+      'Transparencia para inversionistas y stakeholders.',
+      'Herramienta de marketing que muestra la evolución de tu proyecto.',
+      'Registro histórico permanente para análisis y reportes.',
     ]}
   >
     <Fragment slot="content">
