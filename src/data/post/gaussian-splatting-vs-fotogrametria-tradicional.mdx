@@ -44,7 +44,7 @@ El resultado es un modelo 3D convencional — un archivo con geometría y textur
 3D Gaussian Splatting (3DGS), presentado por Kerbl et al. en 2023, toma un camino radicalmente distinto. En lugar de reconstruir una superficie explícita, representa la escena como una colección de **millones de gaussianas 3D** — primitivas volumétricas elipsoidales, cada una definida por:
 
 - **Posición** (centro en el espacio 3D)
-- **Covarianza** (forma y orientación de la elipsoide)
+- **Covarianza** (forma y orientación del elipsoide)
 - **Opacidad**
 - **Color** (representado mediante armónicos esféricos para capturar efectos dependientes del ángulo de vista)
 
@@ -81,7 +81,7 @@ Ambas técnicas están evolucionando hacia la captura dinámica:
 
 **Fotogrametría** puede procesar secuencias temporales capturando el mismo objeto en distintos momentos, generando una malla por frame. Esto es costoso computacionalmente pero produce geometría editada frame a frame.
 
-**3DGS dinámico** (4D Gaussian Splatting) extiende el modelo añadiendo una dimensión temporal. Trabajos como Dynamic 3D Gaussians y 4D Gaussian Splatting permiten reconstruir escenas en movimiento a partir de video multi-cámara, representando deformaciones y movimientos con campos de deformación o gaussianas con trayectorias temporales.
+**3DGS dinámico** (4D Gaussian Splatting) extiende el modelo añadiendo una dimensión temporal. Trabajos como Dynamic 3D Gaussians y 4D Gaussian Splatting permiten reconstruir escenas en movimiento a partir de video multicámara, representando deformaciones y movimientos con campos de deformación o gaussianas con trayectorias temporales.
 
 Para aplicaciones de visualización inmersiva — como las que desarrollamos en 4DVISTA — esta capacidad de capturar y reproducir escenas dinámicas en tiempo real abre posibilidades enormes.
 
@@ -102,7 +102,7 @@ Uno de los aspectos más críticos al elegir entre estas técnicas es la precisi
 | Aspecto                        | Fotogrametría Tradicional                          | 3D Gaussian Splatting                               |
 | ------------------------------ | -------------------------------------------------- | --------------------------------------------------- |
 | **Representación**             | Malla de triángulos explícita                      | Nube de gaussianas volumétricas                     |
-| **Precisión métrica**          | Sub-milimétrica (con puntos de control)            | No garantizada; optimizada para apariencia visual   |
+| **Precisión métrica**          | Submilimétrica (con puntos de control)             | No garantizada; optimizada para apariencia visual   |
 | **Mediciones**                 | Sí — distancias, áreas, volúmenes                  | Limitada — requiere extracción de geometría         |
 | **Calidad visual**             | Alta, limitada por resolución de textura           | Muy alta — captura efectos de iluminación complejos |
 | **Renderizado en tiempo real** | Requiere LOD y optimización                        | Nativo — 30+ fps en GPU moderna                     |
@@ -117,11 +117,11 @@ En resumen: la fotogrametría tradicional produce geometría medible y editable;
 
 El campo de Gaussian Splatting avanza a un ritmo vertiginoso. Algunos desarrollos destacados:
 
-- **2D Gaussian Splatting (2DGS):** Reemplaza las elipsoides 3D por discos planos, mejorando la reconstrucción de superficies y permitiendo extraer mallas de mayor calidad.
+- **2D Gaussian Splatting (2DGS):** Reemplaza los elipsoides 3D por discos planos, mejorando la reconstrucción de superficies y permitiendo extraer mallas de mayor calidad.
 - **Mip-Splatting:** Aborda artefactos de aliasing al renderizar a diferentes escalas, similar a cómo los mipmaps funcionan en texturas tradicionales.
 - **Compact 3DGS:** Técnicas de compresión que reducen el tamaño de los modelos hasta 25x sin pérdida significativa de calidad.
 - **GaussianEditor y otras herramientas de edición:** Permiten modificar escenas gaussianas de forma intuitiva — borrar objetos, cambiar estilos, insertar elementos.
-- **SLAM con Gaussianas:** Sistemas como SplaTAM utilizan gaussianas para localización y mapeo simultáneo en tiempo real.
+- **SLAM con gaussianas:** Sistemas como SplaTAM utilizan gaussianas para localización y mapeo simultáneo en tiempo real.
 
 ## ¿Qué viene después?
 
