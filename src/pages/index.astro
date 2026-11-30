@@ -16,7 +16,6 @@ import BlogLatestPosts from '~/components/widgets/BlogLatestPosts.astro';
 import BlogHighlightedPosts from '~/components/widgets/BlogHighlightedPosts.astro';
 import Panorama360 from '~/components/ui/Panorama360.astro';
 import PanoramaCompare from '~/components/ui/PanoramaCompare.astro';
-import SectionDivider from '~/components/ui/SectionDivider.astro';
 
 const metadata = {
   title: '4dvista.com',
@@ -33,8 +32,8 @@ const metadata = {
   <Hero2
     tagline="Captura la realidad"
     actions={[
-      { variant: 'primary', text: 'Contáctenos', href: '#contact' },
-      { text: 'Ejemplos', href: '#blog' },
+      { variant: 'primary', text: 'Contáctanos', href: '#contact' },
+      { text: 'Ejemplos', href: '#examples' },
     ]}
   >
     <Fragment slot="title">
@@ -61,6 +60,7 @@ const metadata = {
     title="¿Qué hacemos?"
     subtitle="Combinamos creatividad y tecnología para crear experiencias digitales, transformando espacios físicos en entornos interactivos."
     isReversed
+    isPanel
     intro="Capturamos espacios completos en 360 grados mediante fotografía y video 360, permitiendo a tus clientes explorar cada rincón de forma inmersiva desde cualquier dispositivo. Navegación interactiva que simula una visita presencial."
     bullets={[
       'Reduce visitas presenciales innecesarias.',
@@ -85,13 +85,9 @@ const metadata = {
     </Fragment>
   </Content>
 
-  <SectionDivider />
-
   <!-- Street View: Google Maps + recorrido 360° a pedido **************** -->
 
   <StreetViewOptions />
-
-  <SectionDivider />
 
   <!-- Content Widget: Modelado y renderizado 3D (oculto)
   <Content
@@ -127,6 +123,7 @@ const metadata = {
   <Content
     isAfterContent={true}
     isReversed
+    isPanel
     intro="Utilizamos tecnología avanzada de captura para generar réplicas digitales precisas de espacios existentes. Empleamos fotogrametría, escaneo LiDAR y Gaussian Splatting para crear modelos 3D de alta fidelidad con medidas y texturas reales."
     bullets={[
       'Documentación precisa de espacios y patrimonio.',
@@ -151,12 +148,11 @@ const metadata = {
     </Fragment>
   </Content>
 
-  <SectionDivider />
-
   <!-- Content Widget **************** -->
 
   <Content
     isAfterContent={true}
+    isPanel
     intro="Documentamos la evolución de espacios a lo largo del tiempo mediante capturas periódicas. Ideal para seguimiento de construcciones, monitoreo de cambios estacionales, documentación de eventos o visualización del antes y después de renovaciones."
     bullets={[
       'Seguimiento visual del progreso de obra.',

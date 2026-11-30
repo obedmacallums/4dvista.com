@@ -25,7 +25,7 @@ export const headerData = {
   ],
   actions: [
     {
-      text: 'Contáctenos',
+      text: 'Contáctanos',
       href: '/#contact',
     },
   ],
@@ -45,7 +45,7 @@ export const footerData = {
       title: 'Recursos',
       links: [
         { text: 'Blog', href: getPermalink('/#blog') },
-        { text: 'Contáctenos', href: getPermalink('/#contact') },
+        { text: 'Contáctanos', href: getPermalink('/#contact') },
       ],
     },
   ],
