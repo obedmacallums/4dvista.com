@@ -29,7 +29,9 @@ const badgeClass =
     <div class="absolute inset-0 bg-blue-50 dark:bg-transparent"></div>
   </Fragment>
 
-  <div class="mx-auto max-w-7xl p-4 md:px-8">
+  <div
+    class="mx-auto max-w-7xl rounded-2xl bg-white dark:bg-slate-900/60 border border-blue-100 dark:border-slate-800 shadow-sm p-6 md:p-10 lg:p-12"
+  >
     <div class="max-w-3xl mb-10">
       <h3 class="text-2xl font-bold tracking-tight dark:text-white sm:text-3xl mb-2">
         Recorridos tipo Street View:<br /><span class="text-2xl">dentro de Google Maps o a tu medida</span>
@@ -43,7 +45,7 @@ const badgeClass =
     <div class="grid gap-8 md:grid-cols-2">
       <!-- Publicación en Google Street View -->
       <article
-        class="flex flex-col rounded-xl bg-white dark:bg-slate-900 shadow-lg overflow-hidden border border-gray-200 dark:border-slate-800"
+        class="flex flex-col rounded-xl bg-white dark:bg-slate-900 shadow-md overflow-hidden border border-gray-200 dark:border-slate-800"
       >
         <Image
           src={imageStreetView}
@@ -83,7 +85,7 @@ const badgeClass =
 
       <!-- Recorrido 360° a pedido -->
       <article
-        class="flex flex-col rounded-xl bg-white dark:bg-slate-900 shadow-lg overflow-hidden border border-gray-200 dark:border-slate-800"
+        class="flex flex-col rounded-xl bg-white dark:bg-slate-900 shadow-md overflow-hidden border border-gray-200 dark:border-slate-800"
       >
         <TourViewerMock
           src={imageRecorrido}

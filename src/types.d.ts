@@ -281,6 +281,8 @@ export interface Content extends Omit<Headline, 'classes'>, Widget {
   intro?: string;
   /** Beneficios con check pequeño, mismo estilo que la sección Street View. */
   bullets?: Array<string>;
+  /** Envuelve el contenido en un panel blanco redondeado (servicios de ¿Qué hacemos?). */
+  isPanel?: boolean;
 }
 
 export interface Contact extends Omit<Headline, 'classes'>, Form, Widget {}
