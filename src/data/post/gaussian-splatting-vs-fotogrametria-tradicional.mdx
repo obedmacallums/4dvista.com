@@ -17,7 +17,7 @@ metadata:
     type: article
 ---
 
-import diagram3dgs from '~/assets/images/3dgsvsphoto.webp';
+import comparisonGsPhoto from '~/assets/images/gaussian-splatting-vs-fotogrametria.webp';
 
 La reconstrucción 3D a partir de fotografías ha sido durante décadas uno de los grandes desafíos de la visión por computador. En los últimos años, una nueva técnica llamada **3D Gaussian Splatting (3DGS)** ha irrumpido con fuerza, ofreciendo renderizado en tiempo real con una calidad visual sorprendente. Pero, ¿significa esto que la fotogrametría tradicional quedó obsoleta?
 
@@ -86,10 +86,10 @@ Ambas técnicas están evolucionando hacia la captura dinámica:
 Para aplicaciones de visualización inmersiva — como las que desarrollamos en 4DVISTA — esta capacidad de capturar y reproducir escenas dinámicas en tiempo real abre posibilidades enormes.
 
 <img
-  src={diagram3dgs.src}
-  alt="Diagrama comparativo entre Fotogrametría Tradicional y 3D Gaussian Splatting: pipelines, representaciones y diferencias clave"
-  width={diagram3dgs.width}
-  height={diagram3dgs.height}
+  src={comparisonGsPhoto.src}
+  alt="La misma escena de un camión antiguo reconstruida con Gaussian Splatting (izquierda) y con fotogrametría (derecha): el Gaussian Splatting conserva hojas y detalles finos, la malla fotogramétrica se ve más blanda y facetada"
+  width={comparisonGsPhoto.width}
+  height={comparisonGsPhoto.height}
   loading="lazy"
   decoding="async"
   style="border-radius: 12px; width: 100%;"
