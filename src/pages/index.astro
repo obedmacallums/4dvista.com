@@ -43,9 +43,11 @@ const metadata = {
     </Fragment>
 
     <Fragment slot="subtitle">
-      <span class="hidden sm:inline">Espacios reales. Experiencias digitales.{' '}</span>
-      <br class="sm:hidden" />
-      Combinamos tours 360°, modelado 3D y capturas multitemporales (4D) que cautivarán a todos tus clientes.
+      <!-- Separación con margen y sin espacios entre elementos: en producción Astro comprime el HTML
+           y borra el espacio, en desarrollo no; así se ve igual en ambos. -->
+      <span class="hidden sm:inline sm:mr-[0.3em]">Espacios reales. Experiencias digitales.</span><br
+        class="sm:hidden"
+      />Combinamos tours 360°, modelado 3D y capturas multitemporales (4D) que cautivarán a todos tus clientes.
     </Fragment>
 
     <Panorama360 slot="image-slot" imageUrl="/images/hero-panorama-attic.webp" />
