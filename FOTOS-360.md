@@ -1,11 +1,11 @@
 # Dónde buscar fotografías panorámicas 360° para 4DVista
 
-| Portal | Qué buscar |
-| --- | --- |
-| [Poly Haven](https://polyhaven.com/hdris) | Panorámicas HDRI de alta resolución. Para una portada, busca la descarga en JPG con la opción «Tonemapped JPG». |
-| [360Cities](https://www.360cities.net/) | Panorámicas de ciudades, interiores y lugares de interés. Útil para buscar por ubicación. |
-| [Kuula](https://kuula.co/) | Fotos esféricas y recorridos virtuales compartidos por fotógrafos. |
-| [Wikimedia Commons](https://commons.wikimedia.org/) | Panorámicas con información de autoría y licencia en la ficha de cada archivo. |
+| Portal                                              | Qué buscar                                                                                                      |
+| --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| [Poly Haven](https://polyhaven.com/hdris)           | Panorámicas HDRI de alta resolución. Para una portada, busca la descarga en JPG con la opción «Tonemapped JPG». |
+| [360Cities](https://www.360cities.net/)             | Panorámicas de ciudades, interiores y lugares de interés. Útil para buscar por ubicación.                       |
+| [Kuula](https://kuula.co/)                          | Fotos esféricas y recorridos virtuales compartidos por fotógrafos.                                              |
+| [Wikimedia Commons](https://commons.wikimedia.org/) | Panorámicas con información de autoría y licencia en la ficha de cada archivo.                                  |
 
 Para encontrar interiores, prueba con `restaurant interior 360`, `café equirectangular` o `dining room HDRI`. Para un visor 360°, busca una panorámica esférica completa en formato equirectangular 2:1.
 
