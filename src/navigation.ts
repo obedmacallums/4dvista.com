@@ -57,7 +57,7 @@ export const footerData = {
     {
       ariaLabel: 'WhatsApp',
       icon: 'tabler:brand-whatsapp',
-      href: 'https://wa.me/56930679681?text=Hola%2C%20quiero%20cotizar%20un%20tour%20virtual',
+      href: 'https://wa.me/56954227114?text=Hola%2C%20quiero%20cotizar%20un%20tour%20virtual',
     },
     { ariaLabel: 'Instagram', icon: 'tabler:brand-instagram', href: 'https://www.instagram.com/4dvista' },
     { ariaLabel: 'RSS', icon: 'tabler:rss', href: getAsset('/rss.xml') },
